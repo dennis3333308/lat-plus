@@ -11,24 +11,33 @@
             --dark-pink: #d67b8e; 
             --complementary-teal: #008b8b; 
             --teal-hover: #006666;
+            --xmas-red: #b71c1c;
+            --xmas-dark-red: #7f0000;
+            --gold: #D4AF37;
             --bg-light: #fff9fa; 
             --text-main: #444; 
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Noto Sans TC', sans-serif; margin: 0; color: var(--text-main); background-color: #fff; line-height: 1.8; user-select: none; }
+        body { font-family: 'Noto Sans TC', sans-serif; margin: 0; color: var(--text-main); background-color: #fff; line-height: 1.8; }
         
-        /* 頂部活動橫幅樣式 */
+        /* 頂部聖誕活動橫幅樣式 */
         .promo-banner {
             cursor: pointer; 
-            background: linear-gradient(90deg, #D4AF37, #b8860b); 
-            color: white; 
+            background: linear-gradient(90deg, var(--xmas-dark-red), var(--xmas-red), var(--xmas-dark-red)); 
+            color: #fff; 
             text-align: center; 
-            padding: 12px; 
+            padding: 12px 15px; 
             font-weight: bold; 
             font-size: 0.95rem; 
             z-index: 1001; 
             position: relative;
+            border-bottom: 2px solid var(--gold);
+            letter-spacing: 0.5px;
+        }
+        .promo-banner span {
+            color: #ffe8a3;
+            text-decoration: underline;
         }
 
         nav { 
@@ -36,19 +45,51 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: center; 
             align-items: center; flex-wrap: wrap; gap: 10px; 
         }
-        .btn-nav { text-decoration: none; background: var(--complementary-teal); color: #fff !important; padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-nav { text-decoration: none; background: var(--complementary-teal); color: #fff !important; padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; transition: 0.3s; border: none; cursor: pointer; display: inline-block; }
         .btn-nav:hover { background: var(--teal-hover); transform: translateY(-2px); }
+        
+        .btn-xmas-nav {
+            background: linear-gradient(135deg, #c62828, #8e0000) !important;
+            border: 1px solid var(--gold);
+            box-shadow: 0 2px 8px rgba(183, 28, 28, 0.3);
+        }
 
         .hero { background: linear-gradient(135deg, #fff 0%, var(--brand-pink) 100%); padding: 60px 5%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 80vh; }
         .hero-content { flex: 1.2; min-width: 320px; padding: 20px; }
         .hero-image { flex: 0.8; min-width: 320px; text-align: center; }
-        .hero-image img { max-width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+        .hero-image img { max-width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); border-radius: 12px; }
+        .img-caption { font-size: 0.8rem; color: #777; margin-top: 10px; }
         .badge { background: var(--dark-pink); color: #fff; padding: 5px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; display: inline-block; }
         .hero h1 { color: var(--dark-pink); font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 15px 0; letter-spacing: 2px; line-height: 1.2; }
 
         .spec-container { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
-        .spec-card { background: #fff; padding: 20px; border-radius: 15px; flex: 1; min-width: 120px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 1px solid var(--brand-pink); text-align: center; }
+        .spec-card { background: #fff; padding: 20px; border-radius: 15px; flex: 1; min-width: 110px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 1px solid var(--brand-pink); text-align: center; }
         .spec-card strong { display: block; font-size: 1.8rem; color: var(--dark-pink); }
+
+        .cta-group {
+            text-align: center; 
+            width: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 14px; 
+            align-items: center; 
+            margin-top: 32px;
+        }
+        .cta-btn-large {
+            width: 300px;
+            max-width: 100%;
+            padding: 15px 20px;
+            font-size: 1.05rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            color: #fff !important;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn-large:hover {
+            transform: translateY(-2px);
+        }
 
         section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
         .section-title { text-align: center; color: var(--dark-pink); margin-bottom: 50px; font-size: clamp(1.8rem, 4vw, 2.2rem); }
@@ -59,28 +100,40 @@
         th { background: var(--brand-pink); color: #555; }
         .strain-tag { background: var(--bg-light); color: var(--dark-pink); padding: 4px 10px; border-radius: 4px; font-weight: bold; border: 1px solid var(--brand-pink); display: inline-block; margin-bottom: 5px; }
 
-        .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
         .ng-box { background: white; padding: 30px; border-radius: 20px; border-top: 5px solid var(--complementary-teal); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
         .ng-box h3 { color: var(--dark-pink); margin-top: 0; font-size: 1.2rem; display: flex; align-items: center; }
         .ng-box h3::before { content: 'NG'; background: #ff4d4d; color: white; padding: 2px 8px; border-radius: 4px; margin-right: 10px; font-size: 0.8rem; }
+        
+        /* 食用指南卡片 (不顯示 NG 標籤) */
+        .usage-box { background: white; padding: 30px; border-radius: 20px; border-top: 5px solid var(--dark-pink); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .usage-box h3 { color: var(--dark-pink); margin-top: 0; font-size: 1.2rem; }
+        
         .highlight { color: var(--complementary-teal); font-weight: bold; }
 
         .qa-container { background: var(--bg-light); padding: 40px; border-radius: 30px; }
         .qa-item { margin-bottom: 15px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
         summary { padding: 22px 25px; font-weight: bold; cursor: pointer; display: flex; align-items: center; list-style: none; position: relative; }
+        summary::-webkit-details-marker { display: none; }
         summary::before { content: '?'; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--complementary-teal); color: white; border-radius: 50%; margin-right: 15px; flex-shrink: 0; }
-        .qa-content { padding: 0 25px 25px 68px; color: #777; font-size: 0.95rem; border-top: 1px solid #f9f9f9; }
+        .qa-content { padding: 15px 25px 25px 68px; color: #666; font-size: 0.95rem; border-top: 1px solid #f5f5f5; }
 
-        .contact-box { background: #333; color: #fff; text-align: center; padding: 60px 20px; border-radius: 30px; margin-top: 50px; }
+        .contact-box { background: #333; color: #fff; text-align: center; padding: 60px 20px; border-radius: 30px; margin-top: 20px; }
         .contact-box a { color: var(--brand-pink); text-decoration: none; font-size: 1.3rem; font-weight: bold; }
         
-        @media (max-width: 768px) { .hero { text-align: center; } .hero-image { order: 1; margin-bottom: 30px; } .hero-content { order: 2; } .qa-content { padding-left: 25px; } }
+        @media (max-width: 768px) { 
+            .hero { text-align: center; padding-top: 40px; } 
+            .hero-image { order: 1; margin-bottom: 25px; } 
+            .hero-content { order: 2; } 
+            .qa-container { padding: 25px 15px; }
+            .qa-content { padding-left: 25px; } 
+        }
     </style>
 </head>
 <body>
 
     <div class="promo-banner" onclick="location.href='promo.html'">
-        📢 6月底前限時大促：輸入折扣碼最高現折 $3000！ 【點此領取優惠代碼】
+        🎄 聖誕年末感恩祭：輸入折扣碼最高現折 $3,000！ <span>【點此領取優惠代碼】</span>
     </div>
 
     <nav>
@@ -88,8 +141,8 @@
         <a href="#knowledge" class="btn-nav">益生菌教室</a>
         <a href="#usage" class="btn-nav">食用注意事項</a>
         <a href="#qa" class="btn-nav">常見問題</a>
-        <a href="promo.html" class="btn-nav" style="background: #f48120;">🔥 限時折扣代碼</a>
-        </nav>
+        <a href="promo.html" class="btn-nav btn-xmas-nav">🎄 聖誕折扣代碼</a>
+    </nav>
 
     <section class="hero">
         <div class="hero-content">
@@ -103,17 +156,21 @@
                 <div class="spec-card"><strong>百億</strong>活菌保證</div>
             </div>
 
-            <div style="text-align: center; width: 100%; display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 30px;">
-                <a href="https://myship.7-11.com.tw/general/detail/GM2604228051381" class="btn-nav" style="width: 280px; padding: 15px; font-size: 1.1rem; background-color: #f48120; border-radius: 50px; font-weight: bold; text-align: center;">
+            <div class="cta-group">
+                <a href="promo.html" class="cta-btn-large" style="background: linear-gradient(135deg, #b71c1c, #880e0e); border: 1.5px solid #D4AF37; box-shadow: 0 5px 15px rgba(183,28,28,0.3);">
+                    🎁 先領聖誕折扣碼（最高折 $3,000）
+                </a>
+                <a href="https://myship.7-11.com.tw/general/detail/GM2604228051381" class="cta-btn-large" style="background-color: #f48120; box-shadow: 0 5px 15px rgba(244,129,32,0.3);">
                     📦 前往 7-Eleven 賣貨便下單
                 </a>
-                <a href="https://line.me/R/ti/p/@998qafvs" class="btn-nav" style="width: 280px; padding: 15px; font-size: 1.1rem; background-color: #06C755; border-radius: 50px; font-weight: bold; text-align: center;">
+                <a href="https://line.me/R/ti/p/@998qafvs" class="cta-btn-large" style="background-color: #06C755; box-shadow: 0 5px 15px rgba(6,199,85,0.25);">
                     💬 立即加入 LINE 官方帳號 ➔
                 </a>
             </div>
         </div>
         <div class="hero-image">
             <img src="seller_03.png" alt="暢悠樂 Plus 產品包裝圖">
+            <p class="img-caption">※ 實際出貨為最新升級【90包/盒】大容量增量版</p>
         </div>
     </section>
 
@@ -151,50 +208,50 @@
     <section id="usage">
         <h2 class="section-title">🕒 產品食用與注意事項</h2>
         <div class="knowledge-grid">
-            <div class="ng-box" style="border-top:5px solid var(--dark-pink);"><h3 style="::before{content:''}">最佳食用時機</h3><p>建議「睡前空腹」或「餐前」食用。避開高胃酸時段，定殖效果最佳。</p></div>
-            <div class="ng-box" style="border-top:5px solid var(--dark-pink);"><h3 style="::before{content:''}">每日建議劑量</h3><p>成人：一般 1 包，加強期 2-3 包。<br>兒童：1歲以上每日 0.5-1 包。</p></div>
+            <div class="usage-box"><h3>✨ 最佳食用時機</h3><p>建議「睡前空腹」或「餐前」食用。避開高胃酸時段，定殖效果最佳。</p></div>
+            <div class="usage-box"><h3>📋 每日建議劑量</h3><p>成人：一般 1 包，加強期 2-3 包。<br>兒童：1歲以上每日 0.5-1 包。</p></div>
         </div>
     </section>
 
     <section id="qa">
         <h2 class="section-title">常見問題解答</h2>
         <div class="qa-container">
-    <div class="qa-item">
-        <details>
-            <summary>為什麼要設計一盒 90 包的大容量？</summary>
-            <div class="qa-content">
-                益生菌的補充需視「個人體質」與「健康狀況」而定：<br><br>
-                1. <b>基礎保養：</b>每日 1 包，90 包剛好是三個月的完整穩定週期。<br>
-                2. <b>加強調理：</b>針對特殊體質、或處於<b>重症康復期</b>等急需重建菌叢的用戶，建議每日補充 2-3 包。大容量設計能確保在「高劑量補充期」不中斷，維持高濃度的活菌定殖率。<br><br>
-                大盒裝不僅單包成本更低，更能靈活調整用量，給身體最足夠的支援。
+            <div class="qa-item">
+                <details>
+                    <summary>為什麼要設計一盒 90 包的大容量？</summary>
+                    <div class="qa-content">
+                        益生菌的補充需視「個人體質」與「健康狀況」而定：<br><br>
+                        1. <b>基礎保養：</b>每日 1 包，90 包剛好是三個月的完整穩定週期。<br>
+                        2. <b>加強調理：</b>針對特殊體質、或處於<b>體質調整期</b>等急需重建菌叢的用戶，建議每日補充 2-3 包。大容量設計能確保在「高劑量補充期」不中斷，維持高濃度的活菌定殖率。<br><br>
+                        大盒裝不僅單包成本更低，更能靈活調整用量，給身體最足夠的支援。
+                    </div>
+                </details>
             </div>
-        </details>
-    </div>
-    <div class="qa-item">
-        <details>
-            <summary>如何使用 6 月底前的限時折扣？</summary>
-            <div class="qa-content">請點擊導覽列「限時折扣代碼」進入優惠頁面，記下對應數量的代碼。前往賣貨便結帳時，於「使用折價券」欄位輸入即可扣抵。</div>
-        </details>
-    </div>
-    <div class="qa-item">
-        <details>
-            <summary>下單後多久可以收到產品？</summary>
-            <div class="qa-content">出貨後約 2-3 天送達指定 7-11 門市。系統會發送簡訊通知，屆時請憑簡訊至門市取貨付款。</div>
-        </details>
-    </div>
-    <div class="qa-item">
-        <details>
-            <summary>素食者或長輩可以食用嗎？</summary>
-            <div class="qa-content">本產品為奶素可食。針對長輩消化機能減退也有很好的輔助作用，建議每日固定時間補充一包。</div>
-        </details>
-    </div>
-    <div class="qa-item" style="border-left: 4px solid var(--complementary-teal);">
-        <details>
-            <summary>加入 LINE 官方帳號有什麼好處？</summary>
-            <div class="qa-content">加入後可領取專屬售後服務、健康諮詢。若對訂單有任何疑問，也能第一時間聯繫品牌經理為您處理。</div>
-        </details>
-    </div>
-</div>
+            <div class="qa-item">
+                <details>
+                    <summary>如何使用聖誕年末感恩祭的限時折扣？</summary>
+                    <div class="qa-content">請點擊上方「聖誕折扣代碼」進入優惠頁面，一鍵複製對應盒數的代碼。前往 7-Eleven 賣貨便結帳時，於「使用折價券」欄位貼上即可直接扣抵。</div>
+                </details>
+            </div>
+            <div class="qa-item">
+                <details>
+                    <summary>下單後多久可以收到產品？</summary>
+                    <div class="qa-content">出貨後約 2-3 天送達指定 7-11 門市。系統會發送簡訊通知，屆時請憑簡訊至門市取貨付款。</div>
+                </details>
+            </div>
+            <div class="qa-item">
+                <details>
+                    <summary>素食者或長輩可以食用嗎？</summary>
+                    <div class="qa-content">本產品為奶素可食。針對長輩消化機能減退也有很好的輔助作用，建議每日固定時間補充一包。</div>
+                </details>
+            </div>
+            <div class="qa-item" style="border-left: 4px solid var(--complementary-teal);">
+                <details>
+                    <summary>加入 LINE 官方帳號有什麼好處？</summary>
+                    <div class="qa-content">加入後可領取專屬售後服務、健康諮詢。若對訂單有任何疑問，也能第一時間聯繫品牌經理為您處理。</div>
+                </details>
+            </div>
+        </div>
     </section>
 
     <section id="contact">
